@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCalc | أدواتك الطبية الذكية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #1c2330;
+  --border: #30363d;
+  --primary: #00d4aa;
+  --primary-dim: rgba(0,212,170,0.12);
+  --primary-glow: rgba(0,212,170,0.25);
+  --accent: #ff6b6b;
+  --accent2: #ffd93d;
+  --text: #e6edf3;
+  --text-muted: #7d8590;
+  --text-dim: #484f58;
+  --underweight: #60a5fa;
+  --normal: #00d4aa;
+  --overweight: #ffd93d;
+  --obese: #ff6b6b;
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,17,23,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.nav-logo .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(1.4); }
+}
+
+.nav-badge {
+  font-size: 11px;
+  background: var(--primary-dim);
+  color: var(--primary);
+  border: 1px solid rgba(0,212,170,0.3);
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-weight: 700;
+}
+
+/* ─── HERO ─── */
+.hero {
+  padding: 80px 24px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,212,170,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--primary);
+  opacity: 0.5;
+}
+
+h1 {
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(36px, 7vw, 64px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+h1 .highlight {
+  color: var(--primary);
+  position: relative;
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ─── TOOLS GRID ─── */
+.section {
+  padding: 0 20px 80px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.tool-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--primary-dim);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.tool-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,212,170,0.15);
+}
+
+.tool-card:hover::before { opacity: 1; }
+
+.tool-card.active {
+  border-color: var(--primary);
+  background: var(--surface2);
+}
+
+.tool-icon {
+  font-size: 32px;
+  margin-bottom: 14px;
+  display: block;
+  position: relative;
+}
+
+.tool-name {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.tool-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.tool-tag {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--primary-dim);
+  color: var(--primary);
+  border: 1px solid rgba(0,212,170,0.2);
+}
+
+/* ─── CALCULATOR PANEL ─── */
+.calc-panel {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 40px;
+  animation: fadeIn 0.3s ease;
+}
+
+.calc-panel.show { display: block; }
+
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(16px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.calc-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface2);
+}
+
+.calc-header-icon { font-size: 28px; }
+
+.calc-header-text h2 {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.calc-header-text p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.calc-body {
+  padding: 28px;
+}
+
+.close-btn {
+  margin-right: auto;
+  width: 32px;
+  height: 32px;
+  background: var(--border);
+  border: none;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-btn:hover { background: var(--accent); color: white; }
+
+/* Form elements */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group.full { grid-column: 1/-1; }
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+input[type="number"], select {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+  -moz-appearance: textfield;
+}
+
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+input:focus, select:focus { border-color: var(--primary); }
+
+select option { background: var(--surface); }
+
+.calc-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--primary);
+  color: #0d1117;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+
+.calc-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--primary-glow);
+}
+
+/* Result box */
+.result-box {
+  display: none;
+  margin-top: 24px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  animation: fadeIn 0.3s ease;
+}
+
+.result-box.show { display: block; }
+
+.result-main {
+  text-align: center;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.result-value {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--primary);
+}
+
+.result-unit {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.result-badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 20px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0d1117;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.result-item {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.result-item-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.result-item-value {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.advice-box {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.advice-box h4 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.advice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.advice-item:last-child { border-bottom: none; }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.footer-text {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+.disclaimer {
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  max-width: 500px;
+  margin-inline: auto;
+  line-height: 1.6;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+  .result-grid { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: 32px; }
+  .stats-row { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="dot"></div>
+    MediCalc
+  </a>
+  <div class="nav-badge">🩺 أدوات طبية مجانية</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">أدوات طبية ذكية</div>
+  <h1>كل الأدوات الطبية<br>في <span class="highlight">مكان واحد</span></h1>
+  <p class="hero-sub">احسب مؤشراتك الصحية باحترافية — بدون تسجيل، بدون إعلانات مزعجة، مجاناً للأبد.</p>
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">أداة طبية</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">مجاني دائماً</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">دقيق</div>
+      <div class="stat-label">معلومات موثوقة</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<div class="section">
+  <div class="section-title">اختر الأداة</div>
+
+  <div class="tools-grid">
+    <div class="tool-card" onclick="openCalc('bmi')">
+      <span class="tool-icon">⚖️</span>
+      <div class="tool-name">حاسبة BMI</div>
+      <div class="tool-desc">احسب مؤشر كتلة الجسم واعرف وزنك المثالي مع تفسير طبي كامل.</div>
+      <span class="tool-tag">الأكثر استخداماً</span>
+    </div>
+    <div class="tool-card" onclick="openCalc('calories')">
+      <span class="tool-icon">🔥</span>
+      <div class="tool-name">حاسبة السعرات</div>
+      <div class="tool-desc">احسب احتياجك اليومي من السعرات الحرارية بناءً على نشاطك ووزنك.</div>
+      <span class="tool-tag">تغذية</span>
+    </div>
+    <div class="tool-card" onclick="openCalc('heartrate')">
+      <span class="tool-icon">❤️</span>
+      <div class="tool-name">معدل ضربات القلب</div>
+      <div class="tool-desc">احسب النطاق المستهدف لضربات قلبك أثناء التمرين لأقصى فائدة.</div>
+      <span class="tool-tag">قلب وأوعية</span>
+    </div>
+    <div class="tool-card" onclick="openCalc('water')">
+      <span class="tool-icon">💧</span>
+      <div class="tool-name">احتياج الماء</div>
+      <div class="tool-desc">احسب كمية الماء التي جسمك محتاجها يومياً بدقة.</div>
+      <span class="tool-tag">صحة عامة</span>
+    </div>
+    <div class="tool-card" onclick="openCalc('bloodpressure')">
+      <span class="tool-icon">🩺</span>
+      <div class="tool-name">تفسير ضغط الدم</div>
+      <div class="tool-desc">أدخل قراءة ضغط دمك واعرف إذا كانت طبيعية أو تحتاج اهتمام.</div>
+      <span class="tool-tag">قلب وأوعية</span>
+    </div>
+    <div class="tool-card" onclick="openCalc('sleep')">
+      <span class="tool-icon">😴</span>
+      <div class="tool-name">حاسبة النوم</div>
+      <div class="tool-desc">احسب أفضل أوقات النوم والاستيقاظ بناءً على دورات النوم.</div>
+      <span class="tool-tag">صحة نفسية</span>
+    </div>
+  </div>
+
+  <!-- CALC PANELS -->
+
+  <!-- BMI -->
+  <div class="calc-panel" id="calc-bmi">
+    <div class="calc-header">
+      <div class="calc-header-icon">⚖️</div>
+      <div class="calc-header-text">
+        <h2>حاسبة مؤشر كتلة الجسم BMI</h2>
+        <p>احسب وزنك المثالي والتصنيف الطبي</p>
+      </div>
+      <button class="close-btn" onclick="closeCalc('bmi')">✕</button>
+    </div>
+    <div class="calc-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>الوزن (كجم)</label>
+          <input type="number" id="bmi-weight" placeholder="70" min="1">
+        </div>
+        <div class="form-group">
+          <label>الطول (سم)</label>
+          <input type="number" id="bmi-height" placeholder="170" min="1">
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calcBMI()">احسب الآن</button>
+      <div class="result-box" id="res-bmi">
+        <div class="result-main">
+          <div class="result-label">مؤشر كتلة الجسم</div>
+          <div class="result-value" id="bmi-val">--</div>
+          <div class="result-badge" id="bmi-badge">--</div>
+        </div>
+        <div class="result-grid">
+          <div class="result-item">
+            <div class="result-item-label">الوزن المثالي</div>
+            <div class="result-item-value" id="bmi-ideal">--</div>
+          </div>
+          <div class="result-item">
+            <div class="result-item-label">الفرق</div>
+            <div class="result-item-value" id="bmi-diff">--</div>
+          </div>
+        </div>
+        <div class="advice-box">
+          <h4>التوصيات الطبية</h4>
+          <div id="bmi-advice"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALORIES -->
+  <div class="calc-panel" id="calc-calories">
+    <div class="calc-header">
+      <div class="calc-header-icon">🔥</div>
+      <div class="calc-header-text">
+        <h2>حاسبة السعرات الحرارية</h2>
+        <p>احتياجك اليومي بدقة</p>
+      </div>
+      <button class="close-btn" onclick="closeCalc('calories')">✕</button>
+    </div>
+    <div class="calc-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>الوزن (كجم)</label>
+          <input type="number" id="cal-weight" placeholder="70">
+        </div>
+        <div class="form-group">
+          <label>الطول (سم)</label>
+          <input type="number" id="cal-height" placeholder="170">
+        </div>
+        <div class="form-group">
+          <label>العمر (سنة)</label>
+          <input type="number" id="cal-age" placeholder="25">
+        </div>
+        <div class="form-group">
+          <label>الجنس</label>
+          <select id="cal-gender">
+            <option value="male">ذكر</option>
+            <option value="female">أنثى</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>مستوى النشاط</label>
+        <select id="cal-activity">
+          <option value="1.2">خامل جداً (بدون رياضة)</option>
+          <option value="1.375">خفيف (1-3 أيام أسبوعياً)</option>
+          <option value="1.55" selected>متوسط (3-5 أيام)</option>
+          <option value="1.725">نشيط (6-7 أيام)</option>
+          <option value="1.9">نشيط جداً (عمل شاق + رياضة)</option>
+        </select>
+      </div>
+      <button class="calc-btn" onclick="calcCalories()">احسب الآن</button>
+      <div class="result-box" id="res-calories">
+        <div class="result-main">
+          <div class="result-label">احتياجك اليومي للحفاظ على الوزن</div>
+          <div class="result-value" id="cal-val">--</div>
+          <div class="result-unit">سعر حراري / يوم</div>
+        </div>
+        <div class="result-grid">
+          <div class="result-item">
+            <div class="result-item-label">لخسارة وزن</div>
+            <div class="result-item-value" id="cal-loss">--</div>
+          </div>
+          <div class="result-item">
+            <div class="result-item-label">لزيادة وزن</div>
+            <div class="result-item-value" id="cal-gain">--</div>
+          </div>
+          <div class="result-item">
+            <div class="result-item-label">بروتين يومي</div>
+            <div class="result-item-value" id="cal-protein">--</div>
+          </div>
+          <div class="result-item">
+            <div class="result-item-label">معدل الأيض (BMR)</div>
+            <div class="result-item-value" id="cal-bmr">--</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEART RATE -->
+  <div class="calc-panel" id="calc-heartrate">
+    <div class="calc-header">
+      <div class="calc-header-icon">❤️</div>
+      <div class="calc-header-text">
+        <h2>نطاق ضربات القلب المستهدف</h2>
+        <p>للتمرين الأمثل والأكثر فاعلية</p>
+      </div>
+      <button class="close-btn" onclick="closeCalc('heartrate')">✕</button>
+    </div>
+    <div class="calc-body">
+      <div class="form-group">
+        <label>عمرك (سنة)</label>
+        <input type="number" id="hr-age" placeholder="25" min="10" max="100">
+      </div>
+      <div class="form-group">
+        <label>هدف التمرين</label>
+        <select id="hr-goal">
+          <option value="warmup">إحماء (50-60%)</option>
+          <option value="fat" selected>حرق دهون (60-70%)</option>
+          <option value="cardio">كارديو (70-80%)</option>
+          <option value="peak">أقصى جهد (80-90%)</option>
+        </select>
+      </div>
+      <button class="calc-btn" onclick="calcHeartRate()">احسب الآن</button>
+      <div class="result-box" id="res-heartrate">
+        <div class="result-main">
+          <div class="result-label">النطاق المستهدف</div>
+          <div class="result-value" id="hr-val">--</div>
+          <div class="result-unit">نبضة / دقيقة</div>
+        </div>
+        <div class="result-grid">
+          <div class="result-item">
+            <div class="result-item-label">أقصى معدل</div>
+            <div class="result-item-value" id="hr-max">--</div>
+          </div>
+          <div class="result-item">
+            <div class="result-item-label">نسبة الجهد</div>
+            <div class="result-item-value" id="hr-pct">--</div>
+          </div>
+        </div>
+        <div class="advice-box">
+          <h4>نصيحة طبية</h4>
+          <div id="hr-advice"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WATER -->
+  <div class="calc-panel" id="calc-water">
+    <div class="calc-header">
+      <div class="calc-header-icon">💧</div>
+      <div class="calc-header-text">
+        <h2>حاسبة احتياج الماء</h2>
+        <p>كمية الماء الصحيحة لجسمك يومياً</p>
+      </div>
+      <button class="close-btn" onclick="closeCalc('water')">✕</button>
+    </div>
+    <div class="calc-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>الوزن (كجم)</label>
+          <input type="number" id="water-weight" placeholder="70">
+        </div>
+        <div class="form-group">
+          <label>مستوى النشاط</label>
+          <select id="water-activity">
+            <option value="1">خامل</option>
+            <option value="1.2" selected>متوسط النشاط</option>
+            <option value="1.5">نشيط جداً</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>الجو</label>
+        <select id="water-weather">
+          <option value="1">معتدل</option>
+          <option value="1.2">حار</option>
+          <option value="1.4">حار جداً</option>
+        </select>
+      </div>
+      <button class="calc-btn" onclick="calcWater()">احسب الآن</button>
+      <div class="result-box" id="res-water">
+        <div class="result-main">
+          <div class="result-label">احتياجك اليومي من الماء</div>
+          <div class="result-value" id="water-val">--</div>
+          <div class="result-unit">لتر / يوم</div>
+        </div>
+        <div class="result-grid">
+          <div class="result-item">
+            <div class="result-item-label">بالمليلتر</div>
+            <div class="result-item-value" id="water-ml">--</div>
+          </div>
+          <div class="result-item">
+            <div class="result-item-label">عدد الأكواب</div>
+            <div class="result-item-value" id="water-cups">--</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOOD PRESSURE -->
+  <div class="calc-panel" id="calc-bloodpressure">
+    <div class="calc-header">
+      <div class="calc-header-icon">🩺</div>
+      <div class="calc-header-text">
+        <h2>تفسير ضغط الدم</h2>
+        <p>اعرف هل قراءتك طبيعية أم لا</p>
+      </div>
+      <button class="close-btn" onclick="closeCalc('bloodpressure')">✕</button>
+    </div>
+    <div class="calc-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>الضغط الانقباضي (علوي)</label>
+          <input type="number" id="bp-systolic" placeholder="120" min="60" max="250">
+        </div>
+        <div class="form-group">
+          <label>الضغط الانبساطي (سفلي)</label>
+          <input type="number" id="bp-diastolic" placeholder="80" min="40" max="150">
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calcBP()">فسّر القراءة</button>
+      <div class="result-box" id="res-bloodpressure">
+        <div class="result-main">
+          <div class="result-label">قراءتك</div>
+          <div class="result-value" id="bp-val" style="font-size:40px">--/--</div>
+          <div class="result-badge" id="bp-badge">--</div>
+        </div>
+        <div class="advice-box">
+          <h4>التفسير الطبي</h4>
+          <div id="bp-advice"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLEEP -->
+  <div class="calc-panel" id="calc-sleep">
+    <div class="calc-header">
+      <div class="calc-header-icon">😴</div>
+      <div class="calc-header-text">
+        <h2>حاسبة النوم المثالي</h2>
+        <p>أوقات النوم بناءً على دورات النوم</p>
+      </div>
+      <button class="close-btn" onclick="closeCalc('sleep')">✕</button>
+    </div>
+    <div class="calc-body">
+      <div class="form-group">
+        <label>وقت الاستيقاظ المطلوب</label>
+        <input type="time" id="sleep-wake" value="07:00" style="padding:13px 16px; background:var(--bg); border:1px solid var(--border); border-radius:10px; color:var(--text); font-size:16px; width:100%; outline:none;">
+      </div>
+      <button class="calc-btn" onclick="calcSleep()">احسب أوقات النوم</button>
+      <div class="result-box" id="res-sleep">
+        <div class="result-main">
+          <div class="result-label">أفضل أوقات النوم</div>
+          <div class="result-value" style="font-size:16px; color:var(--text-muted); margin-top:8px">اختر الوقت المناسب ليك</div>
+        </div>
+        <div id="sleep-times"></div>
+        <div class="advice-box" style="margin-top:12px">
+          <h4>نصيحة</h4>
+          <div class="advice-item">💡 كل دورة نوم = 90 دقيقة. الاستيقاظ بعد دورة كاملة بيخليك تحس بنشاط أكبر.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MediCalc</div>
+  <div class="footer-text">أدواتك الطبية الذكية — مجانية، دقيقة، موثوقة</div>
+  <div class="disclaimer">⚕️ تنبيه طبي: هذه الأدوات للتوعية الصحية فقط ولا تُغني عن استشارة الطبيب. دائماً راجع طبيبك للتشخيص والعلاج.</div>
+</footer>
+
+<script>
+// ── Panel management ──
+function openCalc(id) {
+  document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('show'));
+  document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('active'));
+  const panel = document.getElementById('calc-' + id);
+  panel.classList.add('show');
+  setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+}
+
+function closeCalc(id) {
+  document.getElementById('calc-' + id).classList.remove('show');
+}
+
+function showResult(id) {
+  document.getElementById('res-' + id).classList.add('show');
+}
+
+function advice(icon, text) {
+  return `<div class="advice-item">${icon} ${text}</div>`;
+}
+
+// ── BMI ──
+function calcBMI() {
+  const w = +document.getElementById('bmi-weight').value;
+  const h = +document.getElementById('bmi-height').value / 100;
+  if (!w || !h) return alert('أدخل الوزن والطول');
+  const bmi = w / (h * h);
+  const r = Math.round(bmi * 10) / 10;
+  const idealMin = +(18.5 * h * h).toFixed(1);
+  const idealMax = +(24.9 * h * h).toFixed(1);
+  const idealMid = +((idealMin + idealMax) / 2).toFixed(1);
+  const diff = +(w - idealMid).toFixed(1);
+
+  document.getElementById('bmi-val').textContent = r;
+  document.getElementById('bmi-ideal').textContent = `${idealMin}–${idealMax} كجم`;
+  document.getElementById('bmi-diff').textContent = diff > 0 ? `+${diff} كجم` : diff < 0 ? `${diff} كجم` : 'مثالي ✓';
+
+  let cat, color, tips;
+  if (bmi < 16) {
+    cat='نحافة شديدة'; color='#60a5fa';
+    tips = advice('⚠️','وزنك منخفض جداً ويؤثر على مناعتك وطاقتك.') + advice('🍽️','زود السعرات تدريجياً مع بروتين وكربوهيدرات معقدة.') + advice('🏥','راجع طبيب أو أخصائي تغذية فوراً.');
+  } else if (bmi < 18.5) {
+    cat='نحافة'; color='#93c5fd';
+    tips = advice('📈','وزنك أقل من الطبيعي قليلاً.') + advice('🥗','ركز على أكل متوازن غني بالبروتين والدهون الصحية.') + advice('💪','تمارين الأثقال تساعد في بناء كتلة عضلية.');
+  } else if (bmi < 25) {
+    cat='وزن طبيعي ✓'; color='#00d4aa';
+    tips = advice('✅','وزنك في النطاق المثالي — استمر!') + advice('🏃','حافظ على 150 دقيقة نشاط بدني أسبوعياً.') + advice('🥦','نظام غذائي متوازن أهم عامل للحفاظ على وزنك.');
+  } else if (bmi < 30) {
+    cat='زيادة وزن'; color='#ffd93d';
+    tips = advice('⚡','وزنك يزود خطر أمراض القلب والسكري.') + advice('🚶','ابدأ بالمشي 30 دقيقة يومياً.') + advice('🍽️','قلل السكريات والدهون المشبعة.');
+  } else if (bmi < 35) {
+    cat='سمنة درجة أولى'; color='#fb923c';
+    tips = advice('⚠️','السمنة تزود خطر أمراض مزمنة عديدة.') + advice('🏥','راجع طبيبك لخطة علاجية متكاملة.') + advice('🎯','استهدف خسارة 0.5-1 كجم أسبوعياً.');
+  } else {
+    cat='سمنة مفرطة'; color='#ff6b6b';
+    tips = advice('🚨','الوضع يستدعي تدخلاً طبياً عاجلاً.') + advice('🏥','راجع طبيبك فوراً لتقييم الحالة.') + advice('👨‍⚕️','تحتاج متابعة فريق طبي متكامل.');
+  }
+
+  document.getElementById('bmi-val').style.color = color;
+  document.getElementById('bmi-badge').textContent = cat;
+  document.getElementById('bmi-badge').style.background = color;
+  document.getElementById('bmi-advice').innerHTML = tips;
+  showResult('bmi');
+}
+
+// ── CALORIES ──
+function calcCalories() {
+  const w = +document.getElementById('cal-weight').value;
+  const h = +document.getElementById('cal-height').value;
+  const age = +document.getElementById('cal-age').value;
+  const gender = document.getElementById('cal-gender').value;
+  const activity = +document.getElementById('cal-activity').value;
+  if (!w || !h || !age) return alert('أكمل البيانات');
+
+  let bmr = gender === 'male'
+    ? 88.362 + (13.397 * w) + (4.799 * h) - (5.677 * age)
+    : 447.593 + (9.247 * w) + (3.098 * h) - (4.330 * age);
+
+  const tdee = Math.round(bmr * activity);
+  document.getElementById('cal-bmr').textContent = Math.round(bmr) + ' سعر';
+  document.getElementById('cal-val').textContent = tdee;
+  document.getElementById('cal-loss').textContent = (tdee - 500) + ' سعر';
+  document.getElementById('cal-gain').textContent = (tdee + 300) + ' سعر';
+  document.getElementById('cal-protein').textContent = Math.round(w * 1.6) + ' جم';
+  showResult('calories');
+}
+
+// ── HEART RATE ──
+function calcHeartRate() {
+  const age = +document.getElementById('hr-age').value;
+  const goal = document.getElementById('hr-goal').value;
+  if (!age) return alert('أدخل عمرك');
+
+  const maxHR = 220 - age;
+  const ranges = {
+    warmup: [0.5, 0.6, '50-60%', 'الإحماء مثالي لتحضير الجسم وتقليل خطر الإصابات.'],
+    fat: [0.6, 0.7, '60-70%', 'النطاق الأمثل لحرق الدهون — الجسم يعتمد على الدهون كمصدر طاقة.'],
+    cardio: [0.7, 0.8, '70-80%', 'تحسين اللياقة القلبية والرئوية بشكل كبير.'],
+    peak: [0.8, 0.9, '80-90%', 'جهد عالي — مناسب للرياضيين فقط وبإشراف.']
+  };
+
+  const [low, high, pct, tip] = ranges[goal];
+  const hrLow = Math.round(maxHR * low);
+  const hrHigh = Math.round(maxHR * high);
+
+  document.getElementById('hr-val').textContent = `${hrLow}–${hrHigh}`;
+  document.getElementById('hr-max').textContent = maxHR + ' نبضة';
+  document.getElementById('hr-pct').textContent = pct;
+  document.getElementById('hr-advice').innerHTML = advice('💡', tip) + advice('⏱️', 'حافظ على النطاق ده طول التمرين للنتيجة الأفضل.');
+  showResult('heartrate');
+}
+
+// ── WATER ──
+function calcWater() {
+  const w = +document.getElementById('water-weight').value;
+  const activity = +document.getElementById('water-activity').value;
+  const weather = +document.getElementById('water-weather').value;
+  if (!w) return alert('أدخل وزنك');
+
+  const ml = Math.round(w * 35 * activity * weather);
+  const liters = (ml / 1000).toFixed(1);
+  const cups = Math.round(ml / 250);
+
+  document.getElementById('water-val').textContent = liters;
+  document.getElementById('water-ml').textContent = ml + ' مل';
+  document.getElementById('water-cups').textContent = cups + ' كوب';
+  showResult('water');
+}
+
+// ── BLOOD PRESSURE ──
+function calcBP() {
+  const sys = +document.getElementById('bp-systolic').value;
+  const dia = +document.getElementById('bp-diastolic').value;
+  if (!sys || !dia) return alert('أدخل القراءتين');
+
+  document.getElementById('bp-val').textContent = `${sys}/${dia}`;
+
+  let cat, color, tips;
+  if (sys < 90 || dia < 60) {
+    cat='انخفاض ضغط الدم'; color='#60a5fa';
+    tips = advice('⚠️','الضغط منخفض — ممكن تحس بدوخة أو إغماء.') + advice('💧','زود شرب الماء والملح باعتدال.') + advice('🏥','لو الأعراض متكررة راجع طبيبك.');
+  } else if (sys < 120 && dia < 80) {
+    cat='ضغط مثالي ✓'; color='#00d4aa';
+    tips = advice('✅','ضغطك في النطاق المثالي — استمر!') + advice('🏃','الرياضة المنتظمة تحافظ عليه.') + advice('🧂','قلل الملح والتوتر.');
+  } else if (sys < 130 && dia < 80) {
+    cat='مرتفع قليلاً'; color='#ffd93d';
+    tips = advice('⚡','ضغطك في مرحلة التحذير الأولى.') + advice('🧂','قلل الملح والكافيين.') + advice('🚶','مشي 30 دقيقة يومياً يخفض الضغط.');
+  } else if (sys < 140 || dia < 90) {
+    cat='ارتفاع ضغط درجة أولى'; color='#fb923c';
+    tips = advice('⚠️','ضغطك مرتفع ويحتاج متابعة.') + advice('🏥','راجع طبيبك لتقييم الحالة.') + advice('💊','ممكن تحتاج أدوية أو تغيير نمط حياة.');
+  } else {
+    cat='ارتفاع ضغط حاد'; color='#ff6b6b';
+    tips = advice('🚨','ضغطك مرتفع جداً — خطر!') + advice('🏥','راجع طبيبك فوراً.') + advice('🚫','لا تهمل العلاج — ارتفاع الضغط يضر القلب والكلى.');
+  }
+
+  document.getElementById('bp-badge').textContent = cat;
+  document.getElementById('bp-badge').style.background = color;
+  document.getElementById('bp-advice').innerHTML = tips;
+  showResult('bloodpressure');
+}
+
+// ── SLEEP ──
+function calcSleep() {
+  const wakeStr = document.getElementById('sleep-wake').value;
+  if (!wakeStr) return alert('أدخل وقت الاستيقاظ');
+
+  const [wh, wm] = wakeStr.split(':').map(Number);
+  const wakeMinutes = wh * 60 + wm;
+  const cycleMin = 90;
+  const fallAsleepMin = 15;
+
+  let html = '';
+  const cycles = [6, 5, 4, 3];
+  const labels = ['9 ساعات (6 دورات) 🌟', '7.5 ساعات (5 دورات) ✅', '6 ساعات (4 دورات) ⚡', '4.5 ساعات (3 دورات) ⚠️'];
+  const colors = ['#00d4aa', '#00d4aa', '#ffd93d', '#ff6b6b'];
+
+  cycles.forEach((c, i) => {
+    const sleepMin = wakeMinutes - (c * cycleMin) - fallAsleepMin;
+    const adjMin = ((sleepMin % 1440) + 1440) % 1440;
+    const h = Math.floor(adjMin / 60) % 24;
+    const m = adjMin % 60;
+    const ampm = h >= 12 ? 'م' : 'ص';
+    const h12 = h % 12 || 12;
+    const timeStr = `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
+    html += `<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);">
+      <div style="font-size:13px;color:var(--text-muted);">${labels[i]}</div>
+      <div style="font-size:20px;font-weight:800;color:${colors[i]};">${timeStr}</div>
+    </div>`;
+  });
+
+  document.getElementById('sleep-times').innerHTML = html;
+  showResult('sleep');
+}
+
+// Enter key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const active = document.querySelector('.calc-panel.show');
+    if (active) {
+      const btn = active.querySelector('.calc-btn');
+      if (btn) btn.click();
+    }
+  }
+});
+</script>
+</body>
+</html>
